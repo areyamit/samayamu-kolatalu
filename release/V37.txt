@@ -1,0 +1,2 @@
+api_endpoints/system/api__get_system_discharge_trend.sql
+api_endpoints/system/api__get_system_charge_trend.sql

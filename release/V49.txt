@@ -1,0 +1,3 @@
+api_endpoints/string/api__get_leaf_group_detailed_power_voltage_current_trend.sql
+api_endpoints/string/api__get_leaf_group_detailed_soc_trend.sql
+api_endpoints/string/api__get_leaf_group_detailed_temperature_trend.sql

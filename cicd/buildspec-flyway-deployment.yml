@@ -1,0 +1,16 @@
+version: 0.2
+env:
+  shell: bash
+phases:
+  pre_build:
+    on-failure: ABORT
+    commands:      
+      - cd cicd
+      - ls -l .
+      - chmod +x ./run_flyway.sh
+  build:
+    on-failure: ABORT
+    commands:
+      - ./run_flyway.sh
+
+

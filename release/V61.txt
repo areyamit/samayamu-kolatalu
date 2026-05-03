@@ -1,0 +1,6 @@
+api_endpoints/customer/api__get_system_list.sql
+api_endpoints/group/api__get_group_list.sql
+api_endpoints/group/api__get_group_summary.sql
+api_endpoints/overview/api__get_fleet_list.sql
+api_endpoints/overview/api__get_fleet_summary.sql
+api_endpoints/system/api__get_system_summary.sql

@@ -1,0 +1,3 @@
+api_endpoints/group/api__get_group_discharge_trend.sql
+api_endpoints/customer/api__get_customer_discharge_trend.sql
+api_endpoints/string/api__get_string_discharge_trend.sql

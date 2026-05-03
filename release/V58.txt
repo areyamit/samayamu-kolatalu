@@ -1,0 +1,15 @@
+api_endpoints/customer/api__get_customer_summary.sql
+api_endpoints/customer/api__get_system_list.sql
+api_endpoints/group/api__get_group_list.sql
+api_endpoints/group/api__get_group_summary.sql
+api_endpoints/group/api__get_string_list.sql
+api_endpoints/overview/api__get_fleet_charge_trend.sql
+api_endpoints/overview/api__get_fleet_discharge_trend.sql
+api_endpoints/overview/api__get_fleet_list.sql
+api_endpoints/overview/api__get_fleet_summary.sql
+api_endpoints/pbu/api__get_pbu_summary.sql
+api_endpoints/string/api__get_pbu_list.sql
+api_endpoints/string/api__get_string_summary.sql
+api_endpoints/system/api__get_system_charge_trend.sql
+api_endpoints/system/api__get_system_discharge_trend.sql
+api_endpoints/system/api__get_system_summary.sql

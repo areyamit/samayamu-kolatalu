@@ -1,0 +1,52 @@
+CREATE OR REPLACE FUNCTION api.get_group_temperature_trend(in_group_id integer, in_system_id integer, in_start_date date, in_end_date date, in_time_bucket character varying)
+ RETURNS TABLE(bucket timestamp with time zone, avg_temp numeric, min_temp numeric, max_temp numeric)
+ LANGUAGE plpgsql
+AS $function$ 
+BEGIN
+
+	IF in_time_bucket = 'minute' then
+		-- Check if the time bucket parameter is set to 'minute'
+		-- Return aggregated minute temperature data
+	    RETURN QUERY
+        	SELECT time_bucket_gapfill('1 minute', bdd.bucket), ROUND(AVG(bdd.temp_avg),1) AS temp_avg, ROUND(MIN(bdd.temp_min),1) AS temp_min, ROUND(MAX(bdd.temp_max),1) AS temp_max
+	        FROM tsdata.temperature_data_minute bdd  -- Get minute temperature data from Materialized view
+			JOIN meta.vw_string  st ON st.string_id = bdd.string_id  -- Join String view to MV on string Id
+			Join api.get_group_details(in_group_id, in_system_id  ) gh on st.group_id=gh.leaf_group_id --get group details join on leaf_group_id
+	        WHERE
+	            bdd.bucket BETWEEN  in_start_date AND in_end_date  -- Filter by date range
+	            
+	        GROUP BY time_bucket_gapfill('1 minute', bdd.bucket)   -- Group results by time bucket
+			ORDER BY time_bucket_gapfill('1 minute', bdd.bucket);
+
+	ELSIF in_time_bucket = 'hourly' then
+		-- Check if the time bucket parameter is set to 'hourly'
+		-- Return aggregated hourly temperature data
+	    RETURN QUERY
+        	SELECT time_bucket_gapfill('1 hour', bdd.bucket), ROUND(AVG(bdd.temp_avg),1) AS temp_avg, ROUND(MIN(bdd.temp_min),1) AS temp_min, ROUND(MAX(bdd.temp_max),1) AS temp_max
+	        FROM tsdata.temperature_data_hourly bdd  -- Get hourly temperature data from Materialized view
+			JOIN meta.vw_string  st ON st.string_id = bdd.string_id  -- Join String view to MV on string Id
+			Join api.get_group_details(in_group_id, in_system_id  ) gh on st.group_id=gh.leaf_group_id --get group details join on leaf_group_id
+	        WHERE
+	            bdd.bucket BETWEEN  in_start_date AND ( in_end_date + INTERVAL '1 days' )  -- Filter by date range
+	            
+	        GROUP BY time_bucket_gapfill('1 hour', bdd.bucket)   -- Group results by time bucket
+			ORDER BY time_bucket_gapfill('1 hour', bdd.bucket);
+	ELSE
+	-- Default case: return aggregated daily temperature data
+    -- (Triggers for any value other than 'hourly')
+	    RETURN QUERY
+	        SELECT time_bucket_gapfill('1 day', bdd.bucket), ROUND(AVG(bdd.temp_avg),1) AS temp_avg, ROUND(MIN(bdd.temp_min),1) AS temp_min, ROUND(MAX(bdd.temp_max),1) AS temp_max
+	        FROM tsdata.temperature_data_daily bdd  -- Get daily temperature data from Materialized view
+			JOIN meta.vw_string  st ON st.string_id = bdd.string_id  -- Join String view to MV on string Id
+			Join api.get_group_details(in_group_id, in_system_id  )gh on st.group_id=gh.leaf_group_id  --get group details join on leaf_group_id
+	        WHERE
+	            bdd.bucket BETWEEN  in_start_date AND ( in_end_date + INTERVAL '1 days' )  -- Filter by date range
+	            
+	        GROUP BY time_bucket_gapfill('1 day', bdd.bucket)   -- Group results by time bucket
+			ORDER BY time_bucket_gapfill('1 day', bdd.bucket);
+	END IF;
+             
+END;
+$function$
+;
+

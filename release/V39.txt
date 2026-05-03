@@ -1,0 +1,3 @@
+api_endpoints/system/api__get_system_detailed_soc_trend.sql
+api_endpoints/system/api__get_system_detailed_temperature_trend.sql
+api_endpoints/string/system/api__get_system_power_voltage_current_trend.sql

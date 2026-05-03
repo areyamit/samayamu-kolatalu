@@ -1,0 +1,6 @@
+api_endpoints/customer/api__get_system_list.sql
+api_endpoints/group/api__get_group_list.sql
+api_endpoints/overview/api__get_fleet_list.sql
+api_endpoints/realtime/api__get_realtime_customer_list.sql
+api_endpoints/realtime/api__get_realtime_fleet_discharge_power.sql
+api_endpoints/realtime/api__get_realtime_summary.sql
